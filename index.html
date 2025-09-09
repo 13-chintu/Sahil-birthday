@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Sahil!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    body {
+      background: black;
+      position: relative;
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-image: url(./sahil2.jpg);
+      background-size: contain; /* Show full image */
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-color: black;
+      z-index: -2;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      color: white;
+      position: relative;
+      z-index: 2;
+    }
+
+    .frame {
+      position: absolute;
+      transition: opacity 1s ease;
+      opacity: 0;
+    }
+
+    .frame.active {
+      opacity: 1;
+    }
+
+    .frame h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      background: linear-gradient(45deg, #ff00cc, #00ccff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: scaleFade 2.5s ease-in-out forwards, glow 2s ease-in-out infinite alternate;
+      opacity: 0;
+    }
+
+    .frame p {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: #fff;
+      opacity: 0;
+      animation: scaleFade 2.5s ease-in-out 1 forwards;
+      animation-delay: 1s;
+    }
+
+    @keyframes scaleFade {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes glow {
+      0% {
+        text-shadow: 0 0 10px #ff00cc, 0 0 20px #ff00cc;
+      }
+      100% {
+        text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff;
+      }
+    }
+
+    /* Sparkles */
+    .star {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkle 3s infinite ease-in-out;
+      box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.8);
+        opacity: 0.2;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background and Overlay -->
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <!-- Confetti -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Sparkles -->
+  <script>
+    for (let i = 0; i < 50; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <!-- Text Frames -->
+  <div class="container">
+    <!-- Frame 1: Birthday Wish -->
+    <div class="frame active" id="frame1">
+      <h1>🎉 Happy Birthday Dear <br>Seth ji 🎂</h1>
+      <h1> </h1>
+    </div>
+
+    <!-- Frame 2: Blessing Message -->
+    <div class="frame" id="frame2">
+      <p>May your day be filled with joy,<br>
+      your year with success,<br>
+      and your life with love and laughter. ❤️<br>
+      <br>Stay happy, stay blessed, and keep shining always! 🌟</p>
+    </div>
+  </div>
+
+  <!-- JS: Frame Transition -->
+  <script>
+    setTimeout(() => {
+      document.getElementById('frame1').classList.remove('active');
+      document.getElementById('frame2').classList.add('active');
+    }, 4000); // Switch after 4 seconds
+  </script>
+
+  <!-- Confetti Script -->
+  <script>
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let confetti = [];
+    for (let i = 0; i < 300; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 100,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+        tilt: Math.floor(Math.random() * 10) - 10,
+        tiltAngleIncremental: (Math.random() * 0.07) + .05,
+        tiltAngle: 0
+      });
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach((c, index) => {
+        ctx.beginPath();
+        ctx.lineWidth = c.r;
+        ctx.strokeStyle = c.color;
+        ctx.moveTo(c.x + c.tilt + c.r / 2, c.y);
+        ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 2);
+        ctx.stroke();
+      });
+      update();
+    }
+
+    function update() {
+      confetti.forEach((c, index) => {
+        c.tiltAngle += c.tiltAngleIncremental;
+        c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+        c.x += Math.sin(c.d);
+        c.tilt = Math.sin(c.tiltAngle - index / 3) * 15;
+
+        if (c.y > canvas.height) {
+          c.y = -10;
+          c.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      drawConfetti();
+    })();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>
